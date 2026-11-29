@@ -9,6 +9,7 @@ const FALAS = {
   'pe-na-tabua': { reacao: 'exclama', frases: ['Corrida? Me deixa dirigir!', 'Pé na tábua, sem freio!', 'Cuidado com o dragão na pista!'] },
   'torre-bamba': { reacao: 'exclama', frases: ['Essa balança! Quem derruba primeiro?', 'Devagar… devagar… CAIU!', 'Bora empilhar até o céu!'] },
   'palhetada': { reacao: 'nota', frases: ['Palhetada! Bora fazer combo?', 'Solta o som! 🎸', 'Eu sou a estrela desse palco!'] },
+  'rasante': { reacao: 'exclama', frases: ['Rasante! Eu piloto, você atira!', 'Cuidado com o chefão lá no fim!', 'Pega o item na cor que você quer!'] },
   'cripta-de-cristal': { reacao: 'brilho', frases: ['Uma aventura! Pega a espada!', 'Lá embaixo tem monstro…', 'Cripta de Cristal? Que corajosa a gente!'] },
 };
 const OCIOSO = ['Escolhe um jogo aí! 👇', 'Tô pronto pra jogar!', 'Qual vai ser hoje?'];
