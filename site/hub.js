@@ -29,6 +29,9 @@ function desenharBoneco() {
   if (!perfil.look && look) perfil.look = look;
   const fundoCor = AV && look ? ((AV.CATALOGO.fundo.find(f => f.id === look.fundo) || {}).cor || '#e9e2ff') : '#e9e2ff';
   $('rosto').style.background = fundoCor;
+  // desenho do fundo (estrelas, nuvens, corações…) atrás do boneco
+  if (AV && AV.fundoSVG && look) $('rosto').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(AV.fundoSVG(look, 200))}")`;
+  $('rosto').style.backgroundSize = 'cover';
   $('rostoSvg').innerHTML = AV && look ? AV.avatarSVG(look, 120, { semFundo: true }) : '';
   $('nomeChip').textContent = perfil.tag ? `${perfil.tag} · nv. ${AV ? AV.nivelDe(perfil.xp || 0) : 1}` : 'Crie seu boneco';
 }
