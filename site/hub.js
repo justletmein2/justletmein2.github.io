@@ -5,12 +5,12 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 
 // o que o boneco fala de cada jogo, e o "efeitinho" que aparece do lado dele
 const FALAS = {
-  'forma-palavras': { reacao: 'brilho', frases: ['Caça-palavras? Eu acho a maior!', 'Aposto que acho mais palavras que você 😏', 'Três minutos… valendo!'] },
-  'pe-na-tabua': { reacao: 'exclama', frases: ['Corrida? Me deixa dirigir!', 'Pé na tábua, sem freio!', 'Cuidado com o dragão na pista!'] },
-  'torre-bamba': { reacao: 'exclama', frases: ['Essa balança! Quem derruba primeiro?', 'Devagar… devagar… CAIU!', 'Bora empilhar até o céu!'] },
-  'palhetada': { reacao: 'nota', frases: ['Palhetada! Bora fazer combo?', 'Solta o som! 🎸', 'Eu sou a estrela desse palco!'] },
-  'rasante': { reacao: 'exclama', frases: ['Rasante! Eu piloto, você atira!', 'Cuidado com o chefão lá no fim!', 'Pega o item na cor que você quer!'] },
-  'cripta-de-cristal': { reacao: 'brilho', frases: ['Uma aventura! Pega a espada!', 'Lá embaixo tem monstro…', 'Cripta de Cristal? Que corajosa a gente!'] },
+  'forma-palavras': { reacao: 'brilho', careta: 'feliz', frases: ['Caça-palavras? Eu acho a maior!', 'Aposto que acho mais palavras que você 😏', 'Três minutos… valendo!'] },
+  'pe-na-tabua': { reacao: 'exclama', careta: 'surpreso', frases: ['Corrida? Me deixa dirigir!', 'Pé na tábua, sem freio!', 'Cuidado com o dragão na pista!'] },
+  'torre-bamba': { reacao: 'exclama', careta: 'surpreso', frases: ['Essa balança! Quem derruba primeiro?', 'Devagar… devagar… CAIU!', 'Bora empilhar até o céu!'] },
+  'palhetada': { reacao: 'nota', careta: 'feliz', frases: ['Palhetada! Bora fazer combo?', 'Solta o som! 🎸', 'Eu sou a estrela desse palco!'] },
+  'rasante': { reacao: 'exclama', careta: 'bravo', frases: ['Rasante! Eu piloto, você atira!', 'Cuidado com o chefão lá no fim!', 'Pega o item na cor que você quer!'] },
+  'cripta-de-cristal': { reacao: 'brilho', careta: 'surpreso', frases: ['Uma aventura! Pega a espada!', 'Lá embaixo tem monstro…', 'Cripta de Cristal? Que corajosa a gente!'] },
 };
 const OCIOSO = ['Escolhe um jogo aí! 👇', 'Tô pronto pra jogar!', 'Qual vai ser hoje?'];
 const REACOES = {
@@ -44,6 +44,14 @@ function falar(txt, ms = 2600) {
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
   if (VIVO) VIVO.falar(Math.min(ms - 400, 300 + txt.length * 45));
   clearTimeout(falaT); falaT = setTimeout(() => { b.hidden = true; }, ms);
+}
+// careta (pessoa, alien e robô; bichinhos ficam com a mesma cara)
+let caretaT = 0;
+function careta(expr, ms = 1800) {
+  if (!AV || !perfil.look) return;
+  clearTimeout(caretaT);
+  $('rostoSvg').innerHTML = AV.avatarSVG(perfil.look, 120, { semFundo: true, expr });
+  caretaT = setTimeout(() => { $('rostoSvg').innerHTML = AV.avatarSVG(perfil.look, 120, { semFundo: true }); }, ms);
 }
 function reagir(tipo) {
   const r = $('reacao');
@@ -84,6 +92,7 @@ function escolher(slug, { falando = true } = {}) {
     olhar(1, -0.1);
     const f = FALAS[slug] || { reacao: 'coracao', frases: ['Bora!'] };
     reagir(Math.random() < 0.2 ? 'coracao' : f.reacao);
+    if (f.careta) careta(f.careta);
     falar(f.frases[Math.floor(Math.random() * f.frases.length)]);
     $('boneco').classList.remove('pulinho'); void $('boneco').offsetWidth; $('boneco').classList.add('pulinho');
   }, 380);
@@ -150,7 +159,7 @@ async function personalizar() {
   const novo = await ed.abrirEditorBoneco({ perfil, salvar: salvarPerfil, pedirNome: !perfil.tag });
   if (novo) {
     desenharBoneco(); if (VIVO) VIVO.parar(); VIVO = vivoMod ? vivoMod.darVida($('rosto')) : null;
-    olhar(0, 0); falar('Ficou bom, né? 😎'); reagir('coracao');
+    olhar(0, 0); falar('Ficou bom, né? 😎'); reagir('coracao'); careta('feliz');
   }
 }
 $('btnPersonalizar').onclick = personalizar;
