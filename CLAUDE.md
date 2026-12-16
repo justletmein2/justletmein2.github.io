@@ -9,7 +9,8 @@
   - Torre Bamba: `justletmein2/torre-bamba` → /torre-bamba/
   - Palhetada: `justletmein2/palhetada` → /palhetada/
   - Rasante: `justletmein2/rasante` → /rasante/
-- Não crie aqui pastas com o mesmo nome dos jogos (`forma-palavras`, `pe-na-tabua`, `cripta-de-cristal`, `torre-bamba`, `palhetada`, `rasante`):
+  - Olho no Prato: `justletmein2/olho-no-prato` → /olho-no-prato/
+- Não crie aqui pastas com o mesmo nome dos jogos (`forma-palavras`, `pe-na-tabua`, `cripta-de-cristal`, `torre-bamba`, `palhetada`, `rasante`, `olho-no-prato`):
   isso taparia o site do jogo.
 - Nunca coloque o Aura Battle (`duels-game`) aqui sem o Lucas pedir.
 - `main` é o que está no ar (publicado pelo GitHub Actions, pasta `site/`).
