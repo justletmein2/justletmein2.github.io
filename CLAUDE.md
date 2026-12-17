@@ -30,5 +30,5 @@
 
 - Botão de compartilhar no topo (esquerda) e o cartão "Chama alguém pra jogar" (WhatsApp/compartilhar + copiar link).
   No celular usa a lista de apps do sistema; no PC abre o WhatsApp Web.
-- A prévia do link (WhatsApp etc.) vem das tags `og:` no `<head>` e da imagem `site/compartilhar.jpg` (1200x630, < 300 KB).
+- A prévia do link (WhatsApp etc.) vem das tags `og:` no `<head>` e da imagem `site/compartilhar-2.jpg` (1200x630, < 300 KB): Forma Palavras, Fecha Conta, Rasante e "e mais!" (escolha do Lucas; não listar todos os jogos).
   Mudou a imagem? Troque o nome do arquivo (o WhatsApp guarda a prévia antiga por um tempo).
