@@ -6,6 +6,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 // o que o boneco fala de cada jogo, e o "efeitinho" que aparece do lado dele
 const FALAS = {
   'forma-palavras': { reacao: 'brilho', careta: 'feliz', frases: ['Caça-palavras? Eu acho a maior!', 'Aposto que acho mais palavras que você 😏', 'Três minutos… valendo!'] },
+  'fecha-conta': { reacao: 'brilho', careta: 'feliz', frases: ['Quatro números? Deixa comigo!', 'Fecha a conta antes de mim, vai 😏', 'Cuidado que eu atrapalho, hein!'] },
   'pe-na-tabua': { reacao: 'exclama', careta: 'surpreso', frases: ['Corrida? Me deixa dirigir!', 'Pé na tábua, sem freio!', 'Cuidado com o dragão na pista!'] },
   'torre-bamba': { reacao: 'exclama', careta: 'surpreso', frases: ['Essa balança! Quem derruba primeiro?', 'Devagar… devagar… CAIU!', 'Bora empilhar até o céu!'] },
   'palhetada': { reacao: 'nota', careta: 'feliz', frases: ['Palhetada! Bora fazer combo?', 'Solta o som! 🎸', 'Eu sou a estrela desse palco!'] },

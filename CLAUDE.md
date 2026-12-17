@@ -5,12 +5,14 @@
   Cada jogo é um site separado, com repositório próprio:
   - Forma Palavras: `justletmein2/forma-palavras` → /forma-palavras/
   - Pé na Tábua: `justletmein2/pe-na-tabua` → /pe-na-tabua/
-  - Cripta de Cristal: `justletmein2/cripta-de-cristal` → /cripta-de-cristal/
+  - Cripta de Cristal: `justletmein2/cripta-de-cristal` → /cripta-de-cristal/ (OCULTA do hub a pedido do Lucas, dez/2026; o botão está guardado em `ocultos/cripta-de-cristal.html`)
   - Torre Bamba: `justletmein2/torre-bamba` → /torre-bamba/
   - Palhetada: `justletmein2/palhetada` → /palhetada/
   - Rasante: `justletmein2/rasante` → /rasante/
   - Olho no Prato: `justletmein2/olho-no-prato` → /olho-no-prato/
-- Não crie aqui pastas com o mesmo nome dos jogos (`forma-palavras`, `pe-na-tabua`, `cripta-de-cristal`, `torre-bamba`, `palhetada`, `rasante`, `olho-no-prato`):
+  - Fecha Conta: `justletmein2/fecha-conta` → /fecha-conta/
+- Ordem dos botões escolhida pelo Lucas: Forma Palavras, Fecha Conta, Rasante, Olho no Prato, Palhetada, Pé na Tábua (Torre Bamba ficou por último, ele não citou).
+- Não crie aqui pastas com o mesmo nome dos jogos (`forma-palavras`, `pe-na-tabua`, `cripta-de-cristal`, `torre-bamba`, `palhetada`, `rasante`, `olho-no-prato`, `fecha-conta`):
   isso taparia o site do jogo.
 - Nunca coloque o Aura Battle (`duels-game`) aqui sem o Lucas pedir.
 - `main` é o que está no ar (publicado pelo GitHub Actions, pasta `site/`).
